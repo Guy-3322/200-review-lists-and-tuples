@@ -2,54 +2,49 @@
 
 
 def getIntegers(myList):
-    # myList : expected list or tuple
-    # iterate through myList and add all the integers to the new list
     integers = []
-
+    myList.append(integers)  
+    for i in myList:
+        if isinstance(i, int):
+            integers.append(i)
     return integers
 
 def getFactor(myList,number):
-    # myList : expected list or tuple
-    # number : integer
-    # iterate through the list and add the number to the list if
-    # it is a factor of the number
     factors = []
-
+    for i in myList:
+     if number % (i+1) == 0:
+        factors.append(i+1)
     return factors
 
 def getNegatives(myList):
-    # myList : expected list or tuple
-    # iterate through myList and add all the negative numbers to the new list
-    negatives = []
-
+    negatives = [] 
+    for i in myList:
+        if i<0:
+            negatives.append(i)        
     return negatives
 
 def getIntersection(list1,list2):
-    # list 1: expected list or tuple
-    # list 2: expected list or tuple
-    # return a sorted list of numbers that is in both lists
-    # the intersection of the 2 number sets
-    common = []
-
+    common=[x for x in list1 if x in list2]
     return common
 
+
 def getUnion(list1,list2):
-    # list 1: expected list or tuple
-    # list 2: expected list or tuple
-    # return a sorted list of numbers that is in either of the lists
-    # duplicate values will be ignored
-    union = []
+    
+    union = (list1+list2)
+    union.sort()
+    union =list(dict.fromkeys(union))
 
     return union   
 
 def getMerge(list1,list2):
-    # list 1: expected list or tuple
-    # list 2: expected list or tuple
-    # add the elements of list2 into list1
-    # if the list2 element is in list1, add it at the position where it occurs in list1
-    # if the list2 element is not in list1, add it to the end
-
+    for i in range(len(list2)):
+     if i in list1 and i in list2:
+         test=list1.index(i)
+         list1.insert(test,i)
+         list2.remove(i)
+    list1 = list1+list2
     return list1
+
 
 
 def main():
